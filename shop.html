@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - T&T MUSIC ACADEMY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo-cont">
+            <img src="Images\T&T logo.jpg" class="logo">
+            <p>T&T MUSIC ACADEMY</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="classes.html">Classes</a></li>
+                <li><a href="zgold.html">Zgold </a></li>
+                <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> 
+                    <span id="cart-count">0</span></a></li>
+                <li><a href="#" class="btn-login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="shop-header">
+            <h2>Music Resources</h2>
+            <p>Download sheet music, exercises, backing tracks, and more</p>
+        </section>
+
+        <section class="shop-filters">
+            <div class="filter-options">
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="sheet-music">Sheet Music</option>
+                    <option value="backing-tracks">Backing Tracks</option>
+                    <option value="exercises">Exercises</option>
+                    <option value="courses">Video Courses</option>
+                </select>
+                <select id="instrument-filter">
+                    <option value="all">All Instruments</option>
+                    <option value="piano">Piano</option>
+                    <option value="guitar">Guitar</option>
+                    <option value="violin">Violin</option>
+                    <option value="voice">Voice</option>
+                    <option value="drums">Drums</option>
+                </select>
+                <select id="difficulty-filter">
+                    <option value="all">All Levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search resources...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </section>
+
+        
+
+        <section class="popular-courses">
+            <h2>Featured Courses</h2>
+            <div class="course-grid">
+                <!-- Courses will be loaded via JavaScript -->
+            </div>
+        </section>
+
+        <section class="shop-products">
+            <div class="product-grid">
+                <!-- Products will be loaded via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="classes.html">Classes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Address: 1 Somuiwa street, New garage, Gbagada</p>
+                <p>Email: Tobamusic6@gmail.com </p>
+                <p>Phone: 08032429937</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 T&T Music Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

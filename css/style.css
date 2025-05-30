@@ -1,0 +1,1023 @@
+/* Global Styles */
+:root {
+    --primary-color: #4a148c;
+    --secondary-color: #ff6f00;
+    --accent-color: #7b1fa2;
+    --light-color: #f5f5f5;
+    --dark-color: #333;
+    --gray-color: #757575;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --danger-color: #f44336;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+ul {
+    list-style: none;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+button{
+    border: none;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: 5px solid var(--primary-color);
+    padding: 5px;
+    border-radius: 50px;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 5px solid var(--primary-color);
+    border-radius: 50px;
+    padding: 5px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-login {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.btn-login:hover {
+    background-color: #e65100;
+}
+
+/* Header Styles */
+header {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+
+    top: 0;
+    z-index: 100;
+}
+
+header .logo-cont{
+    display: flex;
+    align-items: center;
+    padding-bottom: 10px;
+    
+}
+
+header .logo {
+    width: 50px;
+    height: 50px;
+       
+}
+
+
+header .logo-cont p {
+    color: var(--gray-color);
+    font-size: 0.7rem;
+}    
+
+nav ul {
+    display: flex;
+    padding: 15px 0;
+    list-style-type: none;
+}
+
+nav ul li {
+    margin: 0 15px;
+    position: relative;
+}
+
+nav ul li a {
+    font-weight: 700;
+    color: var(--dark-color);
+    position: relative;
+    padding-bottom: 5px;
+}
+
+
+nav ul li a.active {
+    color: var(--secondary-color);
+}
+
+
+nav ul li a:hover {
+    color: #e05e4a;
+}
+
+nav ul li a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #e05e4a;
+    transition: all 0.3s ease;
+}
+
+nav ul li a.active::after {
+    width: 100%;
+    background: var(--secondary-color);
+}
+
+
+main{
+    padding: 0px 80px;
+}
+
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(20, 140, 134, 0.8), 
+        rgba(74, 20, 140, 0.8)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Features Section */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 60px 0;
+}
+
+.feature {
+    text-align: center;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+}
+
+.feature i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    margin-bottom: 15px;
+}
+
+/* Footer Styles */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    padding: 10px 40px;
+
+}
+
+.footer-content {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-top: 20px;
+}
+
+.footer-section:nth-child(1),
+.footer-section:nth-child(3) {
+    flex: 1;
+}
+
+.footer-section:nth-child(2) {
+    flex: 2;
+}
+
+
+.footer-section h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #ccc;
+}
+
+.footer-section ul li a:hover {
+    color: white;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.5rem;
+} 
+
+.copyright {
+    text-align: center;
+    padding: 10px 0;
+    border-top: 1px solid #444;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* About Page Styles */
+.about-hero {
+    background: linear-gradient(rgba(20, 140, 134, 0.8), 
+     rgba(74, 20, 140, 0.8)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.CEO-img{
+    width: 200px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    padding: 60px 0;
+}
+
+.about-text h2 {
+    margin: 20px 0 15px;
+    color: var(--primary-color);
+}    
+.about-text h3 {
+    margin: 20px 0 15px;
+    color: var(--primary-color);
+}
+
+.about-image img {
+    width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.about-image {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 10px;
+    justify-items: center;
+}
+
+.instructors {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.instructors h2 {
+    margin-bottom: 40px;
+}
+
+.instructor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.instructor {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.instructor img {
+    width: 100%;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.instructor h4 {
+    margin-bottom: 5px;
+}
+
+.instructor p {
+    color: var(--gray-color);
+    font-size: 0.9rem;
+}
+
+/* Shop Page Styles */
+.shop-header {
+    background: linear-gradient(rgba(20, 140, 134, 0.8), 
+        rgba(74, 20, 140, 0.8)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.shop-filters {
+    background-color: white;
+    padding: 20px;
+    margin: -30px auto 30px;
+    max-width: 1200px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-options {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-options select {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.search-bar {
+    display: flex;
+}
+
+.search-bar input {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    width: 250px;
+}
+
+.search-bar button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 30px 0;
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h4 {
+    margin-bottom: 10px;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: var(--gray-color);
+}
+
+.product-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Cart Page Styles */
+.cart-header {
+    background: linear-gradient(rgba(20, 140, 134, 0.8), rgba(74, 20, 140, 0.8)), 
+        url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.cart-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.cart-items table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-items th {
+    text-align: left;
+    padding: 15px;
+    background-color: #f5f5f5;
+}
+
+.cart-items td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 4px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+}
+
+.quantity-control button {
+    width: 30px;
+    height: 30px;
+    background-color: #f5f5f5;
+    border: none;
+    cursor: pointer;
+}
+
+.quantity-control input {
+    width: 50px;
+    height: 30px;
+    text-align: center;
+    border: 1px solid #ddd;
+    margin: 0 5px;
+}
+
+.remove-item {
+    color: var(--danger-color);
+    cursor: pointer;
+}
+
+.cart-summary {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.cart-summary h3 {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.summary-row.total {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+/* Payment Page Styles */
+.payment-header {
+    background: linear-gradient(rgba(20, 140, 134, 0.8), rgba(74, 20, 140, 0.8)), 
+        url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.checkout-steps {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.step {
+    padding: 10px 20px;
+    position: relative;
+    color: #ccc;
+}
+
+.step.active {
+    color: white;
+    font-weight: 600;
+}
+
+.step:not(:last-child):after {
+    content: '→';
+    position: absolute;
+    right: -5px;
+}
+
+.payment-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.payment-options {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.payment-method {
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    margin-right: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.payment-method.active {
+    border-color: var(--primary-color);
+    background-color: rgba(74, 20, 140, 0.1);
+}
+
+.payment-method i {
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.order-summary {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.order-items {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.order-item {
+    display: flex;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 4px;
+}
+
+.order-item-info {
+    flex: 1;
+}
+
+.order-item-info h4 {
+    margin-bottom: 5px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.grand-total {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+/* Classes Page Styles */
+.classes-hero {
+    background: linear-gradient(rgba(20, 140, 134, 0.8), rgba(74, 20, 140, 0.8)), 
+        url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.class-categories {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.category-btn {
+    padding: 8px 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.live-classes {
+    padding: 40px 0;
+    background-color: #f9f9f9;
+}
+
+.class-schedule {
+    max-width: 800px;
+    margin: 30px auto 0;
+}
+
+.schedule-item {
+    display: flex;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.schedule-date {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    min-width: 80px;
+}
+
+.schedule-date .day {
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+}
+
+.schedule-date .month {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.schedule-details {
+    padding: 20px;
+    flex: 1;
+}
+
+.schedule-details h4 {
+    margin-bottom: 10px;
+}
+
+.schedule-details p {
+    margin-bottom: 10px;
+    color: var(--gray-color);
+}
+
+.schedule-details i {
+    margin-right: 5px;
+}
+
+.on-demand-classes {
+    padding: 60px 0;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.course-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+}
+
+.course-image {
+    height: 180px;
+    position: relative;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.course-level {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.course-info {
+    padding: 20px;
+}
+
+.course-info h4 {
+    margin-bottom: 10px;
+}
+
+.instructor {
+    color: var(--gray-color);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: var(--gray-color);
+}
+
+.course-meta i {
+    margin-right: 5px;
+}
+
+.course-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.class-features {
+    padding: 60px 0;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.class-features h3 {
+    margin-bottom: 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features-grid .feature {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.features-grid .feature i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.features-grid .feature h4 {
+    margin-bottom: 15px;
+}
+
+/*Zgold Styles*/
+/*body {*/
+/*    font-family: 'Segoe UI', sans-serif;*/
+/*    background-color: #f9f9f9;*/
+/*    margin: 0;*/
+/*    padding: 0;*/
+/*}*/
+/*.container {*/
+/*    max-width: 900px;*/
+/*    margin: auto;*/
+/*    padding: 40px 20px;*/
+/*    text-align: center;*/
+/*}*/
+/*h2, h3 {*/
+/*    color: #2c3e50;*/
+/*}*/
+/*p {*/
+/*    font-size: 1.1em;*/
+/*    color: #34495e;*/
+/*}*/
+/*.btn {*/
+/*    display: inline-block;*/
+/*    padding: 12px 24px;*/
+/*    background-color: #3b5998;*/
+/*    color: #fff;*/
+/*    text-decoration: none;*/
+/*    border-radius: 5px;*/
+/*    margin-top: 20px;*/
+/*}*/
+
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .features, .instructor-grid, .product-grid, .course-grid, .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .cart-content, .payment-content {
+        grid-template-columns: 1fr;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .shop-filters {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .search-bar input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .features, .instructor-grid, .product-grid, .course-grid, .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .schedule-item {
+        flex-direction: column;
+    }
+    
+    .schedule-date {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .schedule-date .day, .schedule-date .month {
+        display: inline;
+    }
+}
