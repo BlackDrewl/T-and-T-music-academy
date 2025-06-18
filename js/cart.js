@@ -1,9 +1,10 @@
-// This functionality is already included in main.js
-// The cart.js file would typically contain the same code as the cart-related functions in main.js
-// For separation, you could move all cart-related functions from main.js to here
-
 // Initialize cart
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let cart = [];
+try {
+    cart = JSON.parse(localStorage.getItem('cart')) || [];
+} catch {
+    cart = [];
+}
 
 // Update cart count
 function updateCartCount() {
@@ -75,12 +76,12 @@ function loadCartItems() {
                 <div class="cart-item">
                     <img src="${item.image}" alt="${item.name}">
                     <div>
-                        <h4>${item.name}</h4>
-                        <p>$${item.price.toFixed(2)}</p>
+                        <h4>₦${item.name}</h4>
+                        <p>${item.price.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</p>
                     </div>
                 </div>
             </td>
-            <td>$${item.price.toFixed(2)}</td>
+            <td>${item.price.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</td>
             <td>
                 <div class="quantity-control">
                     <button class="decrease-quantity" data-id="${item.id}">-</button>
@@ -88,7 +89,7 @@ function loadCartItems() {
                     <button class="increase-quantity" data-id="${item.id}">+</button>
                 </div>
             </td>
-            <td>$${itemTotal.toFixed(2)}</td>
+            <td>${itemTotal.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</td>
             <td><i class="fas fa-trash remove-item" data-id="${item.id}"></i></td>
         `;
         cartItemsList.appendChild(row);
@@ -96,10 +97,10 @@ function loadCartItems() {
     
     const tax = subtotal * 0.1; // 10% tax
     const total = subtotal + tax;
-    
-    cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
-    cartTax.textContent = `$${tax.toFixed(2)}`;
-    cartTotal.textContent = `$${total.toFixed(2)}`;
+
+    cartSubtotal.textContent = subtotal.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
+    cartTax.textContent = tax.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
+    cartTotal.textContent = total.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
     
     // Setup cart item event listeners
     setupCartItemListeners();
