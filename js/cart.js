@@ -6,7 +6,6 @@ try {
     cart = [];
 }
 
-// Update cart count
 function updateCartCount() {
     const countElements = document.querySelectorAll('#cart-count');
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
