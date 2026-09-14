@@ -4,16 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>T&T MUSIC ACADEMY</title>
+    <link rel="icon" type="image/jpeg" href="images/tt-logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header>
         <div class="logo-cont">
-            <img src="images/T&T logo.jpg" class="logo" alt="logo">
+            <img src="images/tt-logo.jpg" class="logo" alt="logo">
             <p>T&T Music Academy</p>
         </div>
-        <nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="siteNav">
             <ul id="navbar">
                 <li><a class="active" href="index.html" >Home</a></li>
                 <li><a href="about.html">About</a></li>
@@ -21,7 +28,7 @@
                 <li><a href="classes.html">Classes</a></li>
                 <li><a href="Zgold.html">Zgold </a></li>
                 <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a></li>
-                <li><button class="btn-login"><a href="#" > </a> Login </button> </li>
+                <li><a href="#" class="btn-login">Login</a></li>
             </ul>
         </nav>
     </header>
@@ -30,17 +37,14 @@
         <section class="hero">
             <div class="hero-content">
                 <h2>T&T Music Academy</h2>
+                <p>Unlock Your Musical Potential</p>
+                <p>Join our world-class music academy and learn from industry professionals</p>
+                <div class="cta-buttons">
+                    <a href="classes.html" class="btn-primary">Start Learning</a>
+                    <a href="shop.html" class="btn-secondary">Browse Media</a>
+                </div>
             </div>
         </section>
-        
-        <section class="charge">
-            <h2>Unlock Your Musical Potential</h2>
-            <p>Join our world-class music academy and learn from industry professionals</p>
-            <div class="cta-buttons">
-                <button class="btn-primary"><a href="classes.html" ></a> Start Learning</button>
-                <button class="btn-secondary"><a href="shop.html" ></a>Browse Media</button>
-            </div>
-        </section>    
 
         <section class="features">
             <div class="feature">
@@ -98,6 +102,7 @@
         </div>
     </footer>
 
+    <script src="js/cart.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

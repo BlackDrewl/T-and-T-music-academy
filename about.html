@@ -4,16 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - T&T MUSIC ACADEMY</title>
+    <link rel="icon" type="image/jpeg" href="images/tt-logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header>
         <div  class="logo-cont" >
-            <img src="images/T&T logo.jpg" class="logo" alt="logo">
+            <img src="images/tt-logo.jpg" class="logo" alt="logo">
             <p>T&T MUSIC ACADEMY</p>
         </div>
-        <nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="siteNav">
             <ul id="navbar">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html" class="active">About</a></li>
@@ -70,22 +77,22 @@
             <h2>Meet Our Team</h2>
             <div class="instructor-grid">
                 <div class="instructor">
-                    <img src="images/instructor1.jpg" alt="Instructor">
+                    <div class="avatar-circle">OJ</div>
                     <h4>Oluwatobi Joy</h4>
                     <p>Piano & Music Theory</p>
                 </div>
                 <div class="instructor">
-                    <img src="images/instructor2.jpg" alt="Instructor">
+                    <div class="avatar-circle">MO</div>
                     <h4>Michael Obi</h4>
                     <p>Guitar & Composition</p>
                 </div>
                 <div class="instructor">
-                    <img src="images/instructor3.jpg" alt="Instructor">
+                    <div class="avatar-circle">DA</div>
                     <h4>David Adejumo</h4>
                     <p>Drums & Percussion</p>
                 </div>
                 <div class="instructor">
-                    <img src="images/instructor4.jpg" alt="Instructor">
+                    <div class="avatar-circle">CG</div>
                     <h4>Chioma Gbadamosi</h4>
                     <p>Voice & Songwriting</p>
                 </div>
@@ -128,6 +135,7 @@
         </div>
     </footer>
 
+    <script src="js/cart.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

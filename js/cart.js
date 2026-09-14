@@ -34,16 +34,33 @@ function addToCart(productId) {
             id: product.id,
             name: product.name,
             price: product.price,
-            image: product.image,
             quantity: 1
         });
     }
     
     updateCartCount();
     saveCart();
-    
-    // Show notification
-    alert(`${product.name} has been added to your cart!`);
+
+    showToast(`${product.name} has been added to your cart!`);
+}
+
+// Show a brief, non-blocking toast notification
+function showToast(message) {
+    let toast = document.getElementById('toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toast._hideTimer);
+    toast._hideTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2500);
 }
 
 // Load cart items on cart page
@@ -73,9 +90,9 @@ function loadCartItems() {
         row.innerHTML = `
             <td>
                 <div class="cart-item">
-                    <img src="${item.image}" alt="${item.name}">
+                    <div class="media-tile"><i class="fas fa-music"></i></div>
                     <div>
-                        <h4>₦${item.name}</h4>
+                        <h4>${item.name}</h4>
                         <p>${item.price.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</p>
                     </div>
                 </div>
@@ -181,13 +198,14 @@ function removeCartItem(productId) {
     updateCartCount();
 }
 
-// Initialize on cart page load
+// Initialize on every page load
 document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+
     if (document.querySelector('#cart-items-list')) {
-        updateCartCount();
         loadCartItems();
     }
-    
+
     // Checkout button
     const checkoutBtn = document.getElementById('checkout-btn');
     if (checkoutBtn) {
@@ -197,6 +215,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
             window.location.href = 'payment.html';
+        });
+    }
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const siteNav = document.getElementById('siteNav');
+    if (navToggle && siteNav) {
+        navToggle.addEventListener('click', function() {
+            const isOpen = siteNav.classList.toggle('open');
+            navToggle.classList.toggle('open', isOpen);
+            navToggle.setAttribute('aria-expanded', isOpen);
         });
     }
 });

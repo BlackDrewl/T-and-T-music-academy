@@ -25,25 +25,25 @@ function loadOrderSummary() {
     cart.forEach(item => {
         const itemTotal = item.price * item.quantity;
         subtotal += itemTotal;
-        
+
         const orderItem = document.createElement('div');
         orderItem.className = 'order-item';
         orderItem.innerHTML = `
-            <img src="${item.image}" alt="${item.name}">
+            <div class="media-tile"><i class="fas fa-music"></i></div>
             <div class="order-item-info">
                 <h4>${item.name}</h4>
-                <p>${item.quantity} x ₦${item.price.toFixed(2)}</p>
+                <p>${item.quantity} x ${item.price.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</p>
             </div>
         `;
         orderItems.appendChild(orderItem);
     });
-    
+
     const tax = subtotal * 0.1; // 10% tax
     const total = subtotal + tax;
-    
-    orderSubtotal.textContent = `₦${subtotal.toFixed(2)}`;
-    orderTax.textContent = `₦${tax.toFixed(2)}`;
-    orderTotal.textContent = `₦${total.toFixed(2)}`;
+
+    orderSubtotal.textContent = subtotal.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
+    orderTax.textContent = tax.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
+    orderTotal.textContent = total.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
 }
 
 // Setup payment form

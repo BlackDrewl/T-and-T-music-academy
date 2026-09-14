@@ -6,7 +6,6 @@ const products = [
         instrument: "piano",
         difficulty: "beginner",
         price: 20000,
-        image: "images/product1.jpg",
         description: "Complete beginner's guide to piano with exercises and songs"
     },
     {
@@ -16,7 +15,6 @@ const products = [
         instrument: "guitar",
         difficulty: "intermediate",
         price: 20000,
-        image: "images/product2.jpg",
         description: "10 professional jazz backing tracks in various styles"
     },
     {
@@ -26,7 +24,6 @@ const products = [
         instrument: "violin",
         difficulty: "advanced",
         price: 20000,
-        image: "images/product3.jpg",
         description: "Advanced technical exercises for violin mastery"
     },
     {
@@ -36,7 +33,6 @@ const products = [
         instrument: "voice",
         difficulty: "beginner",
         price: 20000,
-        image: "images/product4.jpg",
         description: "Daily warmup routines for singers of all levels"
     },
     {
@@ -46,7 +42,6 @@ const products = [
         instrument: "drums",
         difficulty: "beginner",
         price: 20000,
-        image: "images/product5.jpg",
         description: "Essential drum rudiments with practice exercises"
     },
     {
@@ -56,11 +51,9 @@ const products = [
         instrument: "piano",
         difficulty: "intermediate",
         price: 20000,
-        image: "images/product6.jpg",
         description: "Learn blues piano from basics to advanced techniques"
     }
 ];
-
 
 const courses = [
     {
@@ -70,8 +63,7 @@ const courses = [
         lessons: 12,
         duration: "4.5 Hours",
         level: "Beginner",
-        price: 20000,
-        image: "images/course1.jpg"
+        price: 20000
     },
     {
         id: 102,
@@ -80,8 +72,7 @@ const courses = [
         lessons: 18,
         duration: "6 Hours",
         level: "Intermediate",
-        price: 20000,
-        image: "images/course2.jpg"
+        price: 20000
     },
     {
         id: 103,
@@ -90,8 +81,7 @@ const courses = [
         lessons: 15,
         duration: "5 Hours",
         level: "Advanced",
-        price: 20000,
-        image: "images/course3.jpg"
+        price: 20000
     },
     {
         id: 104,
@@ -100,24 +90,28 @@ const courses = [
         lessons: 10,
         duration: "3.5 Hours",
         level: "Intermediate",
-        price: 20000,
-        image: "images/course4.jpg"
+        price: 20000
     }
 ];
 
+// Icon shown on placeholder tiles where no real product photo exists
+const CATEGORY_ICONS = {
+    'sheet-music': 'fa-file-lines',
+    'backing-tracks': 'fa-headphones',
+    'exercises': 'fa-dumbbell',
+    'courses': 'fa-graduation-cap'
+};
+
 // DOM Content Loaded
 document.addEventListener('DOMContentLoaded', function() {
-    // Update cart count
-    updateCartCount();
-    
     // Load products on shop page
     if (document.querySelector('.product-grid')) {
         loadProducts();
         setupFilters();
     }
     
-    // Load featured courses on homepage
-    if (document.querySelector('.course-grid')) {
+    // Load featured courses on shop page
+    if (document.querySelector('#featured-courses')) {
         loadFeaturedCourses();
     }
     
@@ -136,11 +130,12 @@ function loadProducts(filteredProducts = products) {
     productGrid.innerHTML = '';
     
     filteredProducts.forEach(product => {
+        const icon = CATEGORY_ICONS[product.category] || 'fa-music';
         const productCard = document.createElement('div');
         productCard.className = 'product-card';
         productCard.innerHTML = `
             <div class="product-image">
-                <img src="${product.image}" alt="${product.name}">
+                <div class="media-tile"><i class="fas ${icon}"></i></div>
             </div>
             <div class="product-info">
                 <h4>${product.name}</h4>
@@ -190,9 +185,9 @@ function applyFilters() {
     loadProducts(filteredProducts);
 }
 
-// Load featured courses on homepage
+// Load featured courses on shop page
 function loadFeaturedCourses() {
-    const courseGrid = document.querySelector('.course-grid');
+    const courseGrid = document.querySelector('#featured-courses');
     courseGrid.innerHTML = '';
     
     courses.slice(0, 2).forEach(course => {
@@ -200,8 +195,8 @@ function loadFeaturedCourses() {
         courseCard.className = 'course-card';
         courseCard.innerHTML = `
             <div class="course-image">
-                <img src="${course.image}" alt="${course.name}">
-                <button class="course-level">${course.level}</button>
+                <div class="media-tile"><i class="fas fa-graduation-cap"></i></div>
+                <div class="course-level">${course.level}</div>
             </div>
             <div class="course-info">
                 <h4>${course.name}</h4>
@@ -228,28 +223,4 @@ function setupEventListeners() {
             addToCart(productId);
         }
     });
-    
-    // Checkout button
-    const checkoutBtn = document.getElementById('checkout-btn');
-    if (checkoutBtn) {
-        checkoutBtn.addEventListener('click', function() {
-            window.location.href = 'payment.html';
-        });
-    }
 }
-
-// Update cart count in header
-function updateCartCount() {
-    const countElements = document.querySelectorAll('#cart-count');
-    const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-    
-    countElements.forEach(element => {
-        element.textContent = totalItems;
-    });
-}
-
-// Save cart to localStorage
-function saveCart() {
-    localStorage.setItem('cart', JSON.stringify(cart));
-}
-
