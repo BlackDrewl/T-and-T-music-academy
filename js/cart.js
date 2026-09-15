@@ -97,16 +97,16 @@ function loadCartItems() {
                     </div>
                 </div>
             </td>
-            <td>${item.price.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</td>
-            <td>
+            <td data-label="Price">${item.price.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</td>
+            <td data-label="Quantity">
                 <div class="quantity-control">
                     <button class="decrease-quantity" data-id="${item.id}">-</button>
                     <input type="number" value="${item.quantity}" min="1" class="quantity-input" data-id="${item.id}">
                     <button class="increase-quantity" data-id="${item.id}">+</button>
                 </div>
             </td>
-            <td>${itemTotal.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</td>
-            <td><i class="fas fa-trash remove-item" data-id="${item.id}"></i></td>
+            <td data-label="Total">${itemTotal.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</td>
+            <td data-label="Remove"><i class="fas fa-trash remove-item" data-id="${item.id}"></i></td>
         `;
         cartItemsList.appendChild(row);
     });
