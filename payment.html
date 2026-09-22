@@ -46,46 +46,33 @@
 
         <section class="payment-content">
             <div class="payment-form">
-                <h3>Payment Method</h3>
+                <h3>Your Details</h3>
                 <div class="notice-banner">
                     <i class="fas fa-circle-info"></i>
-                    <span>Demo checkout &mdash; this form is a UI prototype and does not process real payments.</span>
-                </div>
-                <div class="payment-options">
-                    <div class="payment-method active">
-                        <i class="fab fa-cc-visa"></i>
-                        <span>Credit Card</span>
-                    </div>
-                    <div class="payment-method">
-                        <i class="fab fa-paypal"></i>
-                        <span>PayPal</span>
-                    </div>
+                    <span>Secure checkout powered by Flutterwave &mdash; card, bank transfer and USSD all supported. We never see or store your card details.</span>
                 </div>
 
                 <form id="payment-form">
                     <div class="form-group">
-                        <label for="card-number">Card Number</label>
-                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name" placeholder="John Doe" required>
                     </div>
-                    
+
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="expiry-date">Expiry Date</label>
-                            <input type="text" id="expiry-date" placeholder="MM/YY" required>
+                            <label for="customer-email">Email Address</label>
+                            <input type="email" id="customer-email" placeholder="john@example.com" required>
                         </div>
                         <div class="form-group">
-                            <label for="cvv">CVV</label>
-                            <input type="text" id="cvv" placeholder="123" required>
+                            <label for="customer-phone">Phone Number</label>
+                            <input type="tel" id="customer-phone" placeholder="080XXXXXXXX" required>
                         </div>
                     </div>
-                    
-                    <div class="form-group">
-                        <label for="card-name">Name on Card</label>
-                        <input type="text" id="card-name" placeholder="John Doe" required>
-                    </div>
-                    
-                    <button type="submit" class="btn-primary">Complete Payment</button>
+
+                    <button type="submit" class="btn-primary" id="pay-btn">Pay Now</button>
                 </form>
+
+                <div id="payment-status" class="payment-status" hidden></div>
             </div>
 
             <div class="order-summary">
@@ -146,6 +133,7 @@
         </div>
     </footer>
 
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
     <script src="js/cart.js"></script>
     <script src="js/payment.js"></script>
 </body>
