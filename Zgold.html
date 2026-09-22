@@ -11,10 +11,10 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-    <header>
+<body class="zgold-page">
+    <header id="top">
         <div class="logo-cont">
-            <img src="images/tt-logo.jpg" class="logo" alt="logo">
+            <span class="logo zgold-logo-icon"><i class="fas fa-dove"></i></span>
             <p>ZGOLD MINISTRIES</p>
         </div>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -22,13 +22,9 @@
         </button>
         <nav id="siteNav">
             <ul id="navbar">
-                <li><a href="index.html" >Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="shop.html">Shop</a></li>
-                <li><a href="classes.html">Classes</a></li>
-                <li><a class="active" href="Zgold.html">Zgold</a></li>
-                <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a></li>
-                <li><a href="#" class="btn-login">Login</a></li>
+                <li><a href="#top">Home</a></li>
+                <li><a href="#media">Gallery</a></li>
+                <li><a href="https://www.facebook.com/people/Zgold/100087137967207/" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
             </ul>
         </nav>
     </header>
@@ -38,34 +34,56 @@
             <div class="zgold-hero">
                 <h2>Welcome to Zgold Ministry</h2>
             </div>
-            <section>
-                <h2>Introducing Zion &amp; Fiyinfoluwa Kupolati</h2>
-                <h3>Child Ministers of Impact and Grace</h3>
+            <section id="home">
+                <div class="zgold-intro-heading">
+                    <h2>Introducing Zion &amp; Fiyinfoluwa Kupolati</h2>
+                    <h3>Child Ministers of Impact and Grace</h3>
+                </div>
+
+                <p class="lede">
+                    Come on in and make yourself at home. Zgold Ministry is a family affair built around two
+                    young voices carrying a big anointing, and everything you'll find here, from the photos
+                    to the videos, is us simply sharing that joy with you.
+                </p>
 
                 <p>
                     Zion and Fiyinfoluwa Kupolati are dynamic child ministers called to inspire and
                     transform lives through powerful <strong>prayers</strong>,
-                    <strong>Bible recitations</strong>, and <strong>spiritual performances</strong>.
+                    <strong>Bible recitations</strong>, and <strong>spiritual performances</strong>. What started
+                    as two children with a love for God's Word has grown into a ministry that families across
+                    our community now welcome into their biggest moments.
                 </p>
 
                 <p>
-                    With a passion for God's Word and a heart for people, they are available to minister at:Church
-                    Programs, Weddings, Birthdays, Engagement Ceremonies, Other Christian Events
+                    With a passion for God's Word and a heart for people, they are available to minister at
+                    Church Programs, Weddings, Birthdays, Engagement Ceremonies, and other Christian events,
+                    bringing scripture, prayer, and encouragement to wherever they're invited.
                 </p>
 
                 <p>
                     Whether through <strong>scripture presentations</strong>,
                     <strong>prophetic declarations</strong>, or <strong>anointed prayers</strong>,
                     these young vessels of honor bring a unique presence that touches hearts and uplifts souls.
+                    It's not a performance to them. It's who they are, and it shows in every room they walk into.
                 </p>
 
                 <blockquote>
-                    "Out of the mouth of babes and sucklings, Thou hast ordained strength..." — Psalm 8:2
+                    "Out of the mouth of babes and sucklings, Thou hast ordained strength..." (Psalm 8:2)
                 </blockquote>
 
                 <p>
-                    <strong>Book them today</strong> and experience God's presence in a refreshing way through their ministrations.
+                    <strong>Book them today</strong> and experience God's presence in a refreshing way through
+                    their ministrations. We'd love to be part of your next gathering.
                 </p>
+            </section>
+
+            <section id="media">
+                <h2>Gallery</h2>
+                <p class="lede">
+                    A closer look at Zgold in motion: snapshots from ministrations alongside the videos that
+                    bring them to life.
+                </p>
+
                 <div class="zgold-img">
                     <img src="images/zgold-girls-1.jpg" class="zgold-girls" alt="pictures">
                     <img src="images/zgold-girls-2.jpg" class="zgold-girls" alt="pictures">
@@ -74,48 +92,42 @@
                     <img src="images/zgold-girls-5.jpg" class="zgold-girls" alt="pictures">
                     <img src="images/zgold-girls-6.jpg" class="zgold-girls" alt="pictures">
                 </div>
-            </section>
 
-            <p>
-                Join us in our mission to spread the gospel through online prayers, uplifting messages,
-                and words of encouragement.
-            </p>
-            <a class="btn" href="https://www.facebook.com/people/Zgold/100087137967207/" target="_blank">
-                Visit Our Facebook Page
-            </a>
-
-            <div class="video-grid">
-                <div class="video-content">
-                    <iframe
-                            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2F100087137967207%2Fvideos%2F1367277397659991%2F"
-                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                            allowfullscreen>
-                    </iframe>
+                <div class="video-grid">
+                    <div class="video-content">
+                        <iframe
+                                src="https://www.youtube.com/embed/lMvQcIAn_C8"
+                                title="Zgold World"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-content">
+                        <iframe
+                                src="https://www.youtube.com/embed/Zu2vutXCUHE"
+                                title="Zion Gold worship"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-content">
+                        <iframe
+                                src="https://www.youtube.com/embed/EkkJ00daf_s"
+                                title="Pst Zion and Evangelist Fiyinfoluwa at Essy Gold"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                        </iframe>
+                    </div>
                 </div>
-                <div class="video-content">
-                    <iframe
-                            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2F100087137967207%2Fvideos%2F1758605984724753%2F"
-                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                            allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="video-content">
-                    <iframe
-                            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2F100087137967207%2Fvideos%2F1758605984724753%2F"
-                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                            allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
 
-
-
-            <div>
-                <h3>Latest Video</h3>
+                <p>
+                    Join us in our mission to spread the gospel through online prayers, uplifting messages,
+                    and words of encouragement.
+                </p>
                 <a class="btn" href="https://www.facebook.com/people/Zgold/100087137967207/" target="_blank">
                     Visit Our Facebook Page
                 </a>
-             </div>
+            </section>
 
         </div>
     </main>
@@ -125,11 +137,8 @@
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="classes.html">Classes</a></li>
-                    <li><a href="Zgold.html">Zgold </a></li>
+                    <li><a href="#top">Home</a></li>
+                    <li><a href="#media">Gallery</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -144,8 +153,10 @@
                 <div class="social-icons">
                     <a href="https://www.facebook.com/people/Zgold/100087137967207/" target="_blank">
                         <i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.tiktok.com/@zgoldworld" target="_blank">
+                        <i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com/@ziongold7935" target="_blank">
+                        <i class="fab fa-youtube"></i></a>
                 </div>
 
                 <br>
@@ -157,11 +168,14 @@
             </div>
         </div>
         <div class="copyright">
-            <p>&copy; 2025 T&T Music Academy. All rights reserved.</p>
+            <p>&copy; 2025 Zgold Ministries. All rights reserved.</p>
         </div>
     </footer>
 
+    <a class="brand-switch-bar" href="index.html">
+        <i class="fas fa-arrow-left"></i> Zgold Ministry is part of T&amp;T Music Academy. Back to the main site
+    </a>
+
     <script src="js/cart.js"></script>
-    <script src="js/main.js"></script>
 </body>
 </html>

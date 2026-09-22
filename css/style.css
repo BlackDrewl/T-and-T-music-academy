@@ -22,6 +22,19 @@
     --transition: all 0.25s ease;
 }
 
+/* Zgold ministry pages get their own warm gold/maroon theme so they read
+   as a distinct brand, even though they're served from the same site. */
+body.zgold-page {
+    --primary-color: #7a2634;
+    --primary-dark: #5c1d27;
+    --secondary-color: #c99a2e;
+    --accent-color: #9c3f2e;
+    --teal-color: #e0b84b;
+    --shadow-sm: 0 2px 8px rgba(90, 40, 20, 0.1);
+    --shadow-md: 0 8px 24px rgba(90, 40, 20, 0.12);
+    --shadow-lg: 0 16px 40px rgba(90, 40, 20, 0.16);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -173,6 +186,34 @@ header .logo {
     object-fit: cover;
 }
 
+.zgold-logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--teal-color), var(--primary-color));
+    color: white;
+    font-size: 1.15rem;
+}
+
+.brand-switch-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 16px 20px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.brand-switch-bar:hover {
+    background: var(--accent-color);
+}
+
 header .logo-cont p {
     color: var(--dark-color);
     font-family: 'Poppins', sans-serif;
@@ -278,11 +319,23 @@ nav ul li a.btn-login:hover {
 .classes-hero,
 .zgold-hero {
     position: relative;
-    background: linear-gradient(120deg, var(--teal-color), var(--primary-color));
     color: white;
     padding: 50px 20px;
     text-align: center;
     overflow: hidden;
+}
+
+.about-hero,
+.shop-header,
+.cart-header,
+.payment-header,
+.classes-hero {
+    background: linear-gradient(120deg, rgba(20, 140, 134, 0.85), rgba(74, 20, 140, 0.9)),
+        url('../images/hero-bg.jpg') center/cover;
+}
+
+.zgold-hero {
+    background: linear-gradient(120deg, var(--teal-color), var(--primary-color));
 }
 
 .hero::before,
@@ -316,6 +369,40 @@ nav ul li a.btn-login:hover {
     position: relative;
     margin-top: 8px;
     opacity: 0.9;
+}
+
+.zgold-intro-heading {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.zgold-intro-heading h2 {
+    color: var(--primary-color);
+}
+
+.zgold-intro-heading h3 {
+    color: var(--gray-color);
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.lede {
+    font-size: 1.1rem;
+    color: var(--dark-color);
+}
+
+body.zgold-page main .container section p {
+    margin-bottom: 16px;
+}
+
+main .container blockquote {
+    border-left: 4px solid var(--secondary-color);
+    padding: 14px 22px;
+    margin: 24px 0;
+    font-style: italic;
+    color: var(--gray-color);
+    background: var(--light-color);
+    border-radius: var(--radius-sm);
 }
 
 /* Home hero */
@@ -1395,6 +1482,14 @@ footer {
     border-top: 1px solid #444;
     font-size: 0.85rem;
     color: #aaa;
+}
+
+.copyright a {
+    color: var(--secondary-color);
+}
+
+.copyright a:hover {
+    text-decoration: underline;
 }
 
 /* Responsive Styles */
