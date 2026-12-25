@@ -9,7 +9,7 @@ Built with plain HTML, CSS, and vanilla JavaScript (no frameworks, no build step
 - **Home / About / Classes / Zgold** — static content pages sharing one responsive layout system
 - **Shop** — product & course catalog rendered from JS data, with live category/instrument/difficulty filtering
 - **Cart** — add to cart, adjust quantities, remove items; state persisted in `localStorage`
-- **Checkout** — a UI-only demo flow (subtotal/tax/total, form validation) that does not process real payments
+- **Checkout** — Flutterwave, in test mode. A serverless function prices and signs each order, and a second one confirms the payment with Flutterwave against that signed order, so the browser never decides what something costs
 - **Responsive** — mobile nav with a hamburger toggle, breakpoints at 992px / 768px / 576px
 
 ## Tech stack
@@ -26,12 +26,13 @@ Built with plain HTML, CSS, and vanilla JavaScript (no frameworks, no build step
 ├── shop.html             Resource shop (filterable products + featured courses)
 ├── classes.html           Live & on-demand classes
 ├── cart.html               Shopping cart
-├── payment.html             Demo checkout
+├── payment.html             Checkout
 ├── Zgold.html                Zgold ministry page
 ├── css/style.css              Shared stylesheet
 ├── js/
 │   ├── cart.js                 Cart state, mobile nav toggle (loaded on every page)
-│   ├── main.js                  Product/course catalog + rendering
+│   ├── catalog.js               Products, prices and order totals (shared with the payment functions)
+│   ├── main.js                  Courses + rendering
 │   └── payment.js                Checkout form + order summary
 └── images/                        Site photos
 ```
@@ -49,4 +50,6 @@ then open `http://localhost:8000/index.html`. (Opening the HTML files directly v
 ## Notes
 
 - Products/courses that don't have a real photo yet render as branded icon tiles instead of a broken image — swap in real photos by adding an `<img>` back into the relevant card templates in `js/main.js` / `classes.html`.
-- The checkout page is a front-end prototype only; wiring it to a real payment provider (Paystack, Flutterwave, Stripe, etc.) is a natural next step.
+- Payments need `FLUTTERWAVE_SECRET_KEY` set in Netlify. It is only ever read by the functions in `netlify/functions`, never by the pages.
+- Change prices in `js/catalog.js` only; the pages and the payment functions both read them from there.
+- Payment tests: `node --test` (Node 20 or newer, nothing to install).
