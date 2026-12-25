@@ -6,7 +6,7 @@ const products = [
         category: "sheet-music",
         instrument: "piano",
         difficulty: "beginner",
-        price: 20000,
+        price: 12000,
         description: "Complete beginner's guide to piano with exercises and songs"
     },
     {
@@ -15,7 +15,7 @@ const products = [
         category: "backing-tracks",
         instrument: "guitar",
         difficulty: "intermediate",
-        price: 20000,
+        price: 8000,
         description: "10 professional jazz backing tracks in various styles"
     },
     {
@@ -24,7 +24,7 @@ const products = [
         category: "exercises",
         instrument: "violin",
         difficulty: "advanced",
-        price: 20000,
+        price: 9500,
         description: "Advanced technical exercises for violin mastery"
     },
     {
@@ -33,7 +33,7 @@ const products = [
         category: "courses",
         instrument: "voice",
         difficulty: "beginner",
-        price: 20000,
+        price: 18000,
         description: "Daily warmup routines for singers of all levels"
     },
     {
@@ -42,7 +42,7 @@ const products = [
         category: "sheet-music",
         instrument: "drums",
         difficulty: "beginner",
-        price: 20000,
+        price: 5000,
         description: "Essential drum rudiments with practice exercises"
     },
     {
@@ -51,7 +51,7 @@ const products = [
         category: "courses",
         instrument: "piano",
         difficulty: "intermediate",
-        price: 20000,
+        price: 25000,
         description: "Learn blues piano from basics to advanced techniques"
     }
 ];

@@ -24,7 +24,7 @@ const check = async query => {
     const res = await verify({ queryStringParameters: query });
     return { status: res.statusCode, ...JSON.parse(res.body) };
 };
-const paid = (tx_ref, extra) => ({ status: 'successful', currency: 'NGN', amount: 22000, tx_ref, ...extra });
+const paid = (tx_ref, extra) => ({ status: 'successful', currency: 'NGN', amount: 13200, tx_ref, ...extra });
 
 beforeEach(() => {
     calls = [];
@@ -35,7 +35,7 @@ afterEach(() => { globalThis.fetch = realFetch; });
 
 test('prices an order in kobo, with 10% tax', () => {
     assert.deepEqual(priceOrder([{ id: 1, quantity: 1 }, { id: 2, quantity: 2 }]),
-        { subtotal: 6000000, tax: 600000, total: 6600000 });
+        { subtotal: 2800000, tax: 280000, total: 3080000 });
 });
 
 test('refuses carts the shop could never produce', () => {
@@ -49,8 +49,8 @@ test('refuses carts the shop could never produce', () => {
 test('create-order ignores any price the browser sends', async () => {
     const res = await order([{ id: 1, quantity: 1, price: 1 }]);
     assert.equal(res.status, 200);
-    assert.equal(res.amount, 22000);
-    assert.equal(readOrderRef(res.tx_ref, KEY), 2200000);
+    assert.equal(res.amount, 13200);
+    assert.equal(readOrderRef(res.tx_ref, KEY), 1320000);
 });
 
 test('create-order refuses bad requests', async () => {
@@ -78,7 +78,7 @@ test('underpaying fails, whatever amount the browser claims was expected', async
 
 test('a missing, invented or edited order is refused before Flutterwave is asked', async () => {
     const { tx_ref } = await order([{ id: 1, quantity: 1 }]);
-    for (const ref of [undefined, '', 'TT-1766600000000', tx_ref.replace('-2200000-', '-100-'), tx_ref.replace('-1x1-', '-1x9-'),
+    for (const ref of [undefined, '', 'TT-1766600000000', tx_ref.replace('-1320000-', '-100-'), tx_ref.replace('-1x1-', '-1x9-'),
         createOrderRef([{ id: 1, quantity: 1 }], 100, 'another-key')]) {
         assert.deepEqual(await check({ transaction_id: '123', tx_ref: ref }), { status: 400, verified: false, error: 'Unknown order.' });
     }

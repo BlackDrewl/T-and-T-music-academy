@@ -6,7 +6,7 @@ const courses = [
         lessons: 12,
         duration: "4.5 Hours",
         level: "Beginner",
-        price: 20000
+        price: 30000
     },
     {
         id: 102,
@@ -15,7 +15,7 @@ const courses = [
         lessons: 18,
         duration: "6 Hours",
         level: "Intermediate",
-        price: 20000
+        price: 35000
     },
     {
         id: 103,
@@ -24,7 +24,7 @@ const courses = [
         lessons: 15,
         duration: "5 Hours",
         level: "Advanced",
-        price: 20000
+        price: 40000
     },
     {
         id: 104,
@@ -33,7 +33,7 @@ const courses = [
         lessons: 10,
         duration: "3.5 Hours",
         level: "Intermediate",
-        price: 20000
+        price: 28000
     }
 ];
 
