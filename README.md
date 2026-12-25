@@ -28,12 +28,15 @@ Built with plain HTML, CSS, and vanilla JavaScript (no frameworks, no build step
 ├── cart.html               Shopping cart
 ├── payment.html             Checkout
 ├── Zgold.html                Zgold ministry page
-├── css/style.css              Shared stylesheet
+├── css/
+│   ├── style.css               Shared stylesheet
+│   └── zgold.css                Zgold's own look
 ├── js/
 │   ├── cart.js                 Cart state, mobile nav toggle (loaded on every page)
 │   ├── catalog.js               Products, prices and order totals (shared with the payment functions)
 │   ├── main.js                  Courses + rendering
-│   └── payment.js                Checkout form + order summary
+│   ├── payment.js                Checkout form + order summary
+│   └── zgold.js                   Plays Zgold's videos
 └── images/                        Site photos
 ```
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="180" height="180" viewBox="0 0 180 180">
+  <defs>
+    <g id="x"><path d="M22 14c9 7 16 16 24 24 7-9 15-17 25-23l5 8c-8 7-16 14-22 23 7 7 14 15 23 21l-8 8c-9-6-16-14-23-21-7 8-14 16-24 22l-7-8c9-6 17-14 23-22-8-8-15-16-23-23z" fill="#f6c25f"/></g>
+    <g id="o"><path d="M45 11c20-1 35 14 35 34 0 21-15 35-36 35-20 0-34-15-33-35 0-20 14-33 34-34zm0 15c-11 0-19 8-19 19 0 12 7 20 19 20 11 0 20-8 20-20 0-11-9-19-20-19z" fill="#ee8a2c"/><circle cx="45" cy="45" r="8" fill="#f6c25f"/></g>
+  </defs>
+  <path fill="#4a1216" d="M0 0h180v180H0z"/>
+  <use xlink:href="#x"/><use xlink:href="#o" x="90"/><use xlink:href="#o" y="90"/><use xlink:href="#x" x="90" y="90"/>
+</svg>
