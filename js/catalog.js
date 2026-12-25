@@ -56,7 +56,7 @@ const products = [
     }
 ];
 
-const TAX_PERCENT = 10;
+const VAT_PERCENT = 7.5;
 const MAX_QUANTITY = 99;
 
 // Works in kobo (whole numbers), so naira totals never pick up rounding errors.
@@ -74,7 +74,7 @@ function priceOrder(items) {
         subtotal += product.price * 100 * item.quantity;
     }
 
-    const tax = Math.round(subtotal * TAX_PERCENT / 100);
+    const tax = Math.round(subtotal * VAT_PERCENT / 100);
     return { subtotal, tax, total: subtotal + tax };
 }
 

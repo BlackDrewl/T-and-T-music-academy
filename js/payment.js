@@ -42,7 +42,7 @@ function loadOrderSummary() {
         orderItems.appendChild(orderItem);
     });
 
-    const tax = subtotal * 0.1; // 10% tax
+    const tax = subtotal * VAT_PERCENT / 100;
     const total = subtotal + tax;
 
     orderSubtotal.textContent = subtotal.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });

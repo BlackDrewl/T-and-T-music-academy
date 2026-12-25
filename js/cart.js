@@ -121,7 +121,7 @@ function loadCartItems() {
         cartItemsList.appendChild(row);
     });
     
-    const tax = subtotal * 0.1; // 10% tax
+    const tax = subtotal * VAT_PERCENT / 100;
     const total = subtotal + tax;
 
     cartSubtotal.textContent = subtotal.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
