@@ -50,11 +50,6 @@ function loadOrderSummary() {
     orderTotal.textContent = total.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' });
 }
 
-function getOrderTotal() {
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    return subtotal + subtotal * 0.1;
-}
-
 // Setup payment form
 function setupPaymentForm() {
     const paymentForm = document.getElementById('payment-form');
@@ -75,13 +70,34 @@ function setupPaymentForm() {
     });
 }
 
-function startFlutterwaveCheckout(customer) {
-    const amount = Math.round(getOrderTotal() * 100) / 100;
-    const txRef = `TT-${Date.now()}`;
+// Our server prices the cart from the shop's own list and signs the order, so the amount can't be edited here.
+async function createOrder() {
+    const items = cart.map(({ id, quantity }) => ({ id, quantity }));
+    const res = await fetch('/.netlify/functions/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items })
+    });
+    const order = await res.json();
+    if (!res.ok) throw new Error(order.error);
+    return order;
+}
 
+async function startFlutterwaveCheckout(customer) {
     const payBtn = document.getElementById('pay-btn');
     payBtn.disabled = true;
     payBtn.textContent = 'Opening secure checkout...';
+
+    let order;
+    try {
+        order = await createOrder();
+    } catch {
+        showPaymentStatus('error', 'We could not start your checkout. You have not been charged. Please check your cart and try again.');
+        payBtn.disabled = false;
+        payBtn.textContent = 'Pay Now';
+        return;
+    }
+    const { tx_ref: txRef, amount } = order;
 
     FlutterwaveCheckout({
         public_key: FLUTTERWAVE_PUBLIC_KEY,
@@ -100,7 +116,7 @@ function startFlutterwaveCheckout(customer) {
             logo: `${window.location.origin}/images/tt-logo.png`
         },
         callback: function(response) {
-            verifyPayment(response.transaction_id, txRef, amount);
+            verifyPayment(response.transaction_id, txRef);
         },
         onclose: function() {
             payBtn.disabled = false;
@@ -111,7 +127,7 @@ function startFlutterwaveCheckout(customer) {
 
 // Ask our own server (Netlify Function) to confirm the transaction with
 // Flutterwave before we trust it — never trust the client-side callback alone.
-function verifyPayment(transactionId, txRef, expectedAmount) {
+function verifyPayment(transactionId, txRef) {
     const payBtn = document.getElementById('pay-btn');
     const statusEl = document.getElementById('payment-status');
 
@@ -119,8 +135,7 @@ function verifyPayment(transactionId, txRef, expectedAmount) {
 
     const params = new URLSearchParams({
         transaction_id: transactionId,
-        tx_ref: txRef,
-        expected_amount: expectedAmount
+        tx_ref: txRef
     });
 
     fetch(`/.netlify/functions/verify-flutterwave-payment?${params.toString()}`)

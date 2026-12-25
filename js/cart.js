@@ -6,6 +6,16 @@ try {
     cart = [];
 }
 
+// A saved cart can be old, so take names and prices from the shop's current list and drop anything no longer sold.
+function refreshCart() {
+    cart = cart.flatMap(({ id, quantity }) => {
+        const product = products.find(p => p.id === id);
+        if (!product || !Number.isInteger(quantity) || quantity < 1) return [];
+        return [{ id, name: product.name, price: product.price, quantity: Math.min(quantity, MAX_QUANTITY) }];
+    });
+}
+refreshCart();
+
 function updateCartCount() {
     const countElements = document.querySelectorAll('#cart-count');
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
@@ -28,7 +38,7 @@ function addToCart(productId) {
     const existingItem = cart.find(item => item.id === productId);
     
     if (existingItem) {
-        existingItem.quantity += 1;
+        existingItem.quantity = Math.min(existingItem.quantity + 1, MAX_QUANTITY);
     } else {
         cart.push({
             id: product.id,
@@ -101,7 +111,7 @@ function loadCartItems() {
             <td data-label="Quantity">
                 <div class="quantity-control">
                     <button class="decrease-quantity" data-id="${item.id}">-</button>
-                    <input type="number" value="${item.quantity}" min="1" class="quantity-input" data-id="${item.id}">
+                    <input type="number" value="${item.quantity}" min="1" max="${MAX_QUANTITY}" class="quantity-input" data-id="${item.id}">
                     <button class="increase-quantity" data-id="${item.id}">+</button>
                 </div>
             </td>
@@ -146,8 +156,9 @@ function setupCartItemListeners() {
             const productId = parseInt(this.getAttribute('data-id'));
             const newQuantity = parseInt(this.value);
             
-            if (newQuantity < 1) {
+            if (!(newQuantity >= 1)) {
                 this.value = 1;
+                updateCartItemQuantity(productId, 0, 1);
                 return;
             }
             
@@ -178,6 +189,7 @@ function updateCartItemQuantity(productId, change, newQuantity = null) {
             item.quantity = 1;
         }
     }
+    item.quantity = Math.min(item.quantity, MAX_QUANTITY);
     
     // If quantity is 0, remove the item
     if (item.quantity === 0) {
