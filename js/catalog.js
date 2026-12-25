@@ -7,6 +7,7 @@ const products = [
         instrument: "piano",
         difficulty: "beginner",
         price: 12000,
+        image: "piano.webp",
         description: "Complete beginner's guide to piano with exercises and songs"
     },
     {
@@ -16,6 +17,7 @@ const products = [
         instrument: "guitar",
         difficulty: "intermediate",
         price: 8000,
+        image: "guitar-body.webp",
         description: "10 professional jazz backing tracks in various styles"
     },
     {
@@ -34,6 +36,7 @@ const products = [
         instrument: "voice",
         difficulty: "beginner",
         price: 18000,
+        image: "microphone.webp",
         description: "Daily warmup routines for singers of all levels"
     },
     {
@@ -43,6 +46,7 @@ const products = [
         instrument: "drums",
         difficulty: "beginner",
         price: 5000,
+        image: "drums.webp",
         description: "Essential drum rudiments with practice exercises"
     },
     {
@@ -52,6 +56,7 @@ const products = [
         instrument: "piano",
         difficulty: "intermediate",
         price: 25000,
+        image: "piano-keys.webp",
         description: "Learn blues piano from basics to advanced techniques"
     }
 ];

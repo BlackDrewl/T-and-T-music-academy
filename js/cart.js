@@ -16,6 +16,13 @@ function refreshCart() {
 }
 refreshCart();
 
+// The item's photo, or an icon on a coloured tile if it has none.
+function pictureOf({ image, instrument }, icon = 'fa-music') {
+    if (!image) return `<div class="media-tile"><i class="fas ${icon}"></i></div>`;
+    const alt = instrument === 'voice' ? 'Microphone' : instrument[0].toUpperCase() + instrument.slice(1);
+    return `<img src="images/instruments/${image}" alt="${alt}" width="900" height="600" loading="lazy">`;
+}
+
 function updateCartCount() {
     const countElements = document.querySelectorAll('#cart-count');
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
@@ -100,7 +107,7 @@ function loadCartItems() {
         row.innerHTML = `
             <td>
                 <div class="cart-item">
-                    <div class="media-tile"><i class="fas fa-music"></i></div>
+                    ${pictureOf(products.find(p => p.id === item.id))}
                     <div>
                         <h4>${item.name}</h4>
                         <p>${item.price.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</p>

@@ -33,7 +33,7 @@ function loadOrderSummary() {
         const orderItem = document.createElement('div');
         orderItem.className = 'order-item';
         orderItem.innerHTML = `
-            <div class="media-tile"><i class="fas fa-music"></i></div>
+            ${pictureOf(products.find(p => p.id === item.id))}
             <div class="order-item-info">
                 <h4>${item.name}</h4>
                 <p>${item.quantity} x ${item.price.toLocaleString('en-NG', { style: 'currency', currency: 'NGN' })}</p>

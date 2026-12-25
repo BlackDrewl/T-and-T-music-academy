@@ -2,6 +2,8 @@ const courses = [
     {
         id: 101,
         name: "Piano Fundamentals",
+        instrument: "piano",
+        image: "piano.webp",
         instructor: "Sarah Ojo",
         lessons: 12,
         duration: "4.5 Hours",
@@ -11,6 +13,8 @@ const courses = [
     {
         id: 102,
         name: "Guitar Mastery",
+        instrument: "guitar",
+        image: "guitar.webp",
         instructor: "Michael Adebayo",
         lessons: 18,
         duration: "6 Hours",
@@ -20,6 +24,7 @@ const courses = [
     {
         id: 103,
         name: "Classical Violin Techniques",
+        instrument: "violin",
         instructor: "David Jolade",
         lessons: 15,
         duration: "5 Hours",
@@ -29,6 +34,8 @@ const courses = [
     {
         id: 104,
         name: "Vocal Performance",
+        instrument: "voice",
+        image: "microphone.webp",
         instructor: "Oluwatomi Favour",
         lessons: 10,
         duration: "3.5 Hours",
@@ -37,7 +44,7 @@ const courses = [
     }
 ];
 
-// Icon shown on placeholder tiles where no real product photo exists
+// Icon shown where an item has no photo
 const CATEGORY_ICONS = {
     'sheet-music': 'fa-file-lines',
     'backing-tracks': 'fa-headphones',
@@ -78,7 +85,7 @@ function loadProducts(filteredProducts = products) {
         productCard.className = 'product-card';
         productCard.innerHTML = `
             <div class="product-image">
-                <div class="media-tile"><i class="fas ${icon}"></i></div>
+                ${pictureOf(product, icon)}
             </div>
             <div class="product-info">
                 <h4>${product.name}</h4>
@@ -138,7 +145,7 @@ function loadFeaturedCourses() {
         courseCard.className = 'course-card';
         courseCard.innerHTML = `
             <div class="course-image">
-                <div class="media-tile"><i class="fas fa-graduation-cap"></i></div>
+                ${pictureOf(course, 'fa-graduation-cap')}
                 <div class="course-level">${course.level}</div>
             </div>
             <div class="course-info">
