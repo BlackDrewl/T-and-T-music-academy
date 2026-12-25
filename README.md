@@ -50,6 +50,7 @@ then open `http://localhost:8000/index.html`. (Opening the HTML files directly v
 ## Notes
 
 - Products and courses with no photo show a branded icon tile. To add one, put it in `images/instruments` and set the item's `image` in `js/catalog.js` or `js/main.js`.
+- The violin and drum photos are by [Dan Gold](https://unsplash.com/photos/YW9cBl03LmE) and [Coppa Cover](https://unsplash.com/photos/3_7sKYTknyw) on Unsplash. The others are the academy's own.
 - Paid orders are emailed through [Resend](https://resend.com) when `RESEND_API_KEY` and `ORDERS_EMAIL` (where they go) are set in Netlify. Without them, orders still show in Flutterwave.
 - Payments need `FLUTTERWAVE_SECRET_KEY` set in Netlify. It is only ever read by the functions in `netlify/functions`, never by the pages.
 - Change the shop's prices and the VAT rate in `js/catalog.js` only; the pages and the payment functions both read them from there.

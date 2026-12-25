@@ -25,6 +25,7 @@ const courses = [
         id: 103,
         name: "Classical Violin Techniques",
         instrument: "violin",
+        image: "violin.webp",
         instructor: "David Jolade",
         lessons: 15,
         duration: "5 Hours",

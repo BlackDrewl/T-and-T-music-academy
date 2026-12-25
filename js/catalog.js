@@ -27,6 +27,7 @@ const products = [
         instrument: "violin",
         difficulty: "advanced",
         price: 9500,
+        image: "violin.webp",
         description: "Advanced technical exercises for violin mastery"
     },
     {
