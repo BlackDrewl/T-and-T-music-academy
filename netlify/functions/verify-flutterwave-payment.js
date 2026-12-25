@@ -2,6 +2,7 @@
 // The browser's checkout callback can be faked, so we ask Flutterwave directly with the secret key,
 // and compare the payment with the order create-order.js signed, never with an amount the browser sends.
 const { readOrderRef } = require('../lib/order-ref.js');
+const { emailOrder } = require('../lib/order-email.js');
 
 const reply = (statusCode, body) => ({
     statusCode,
@@ -16,8 +17,8 @@ exports.handler = async function(event) {
     const { transaction_id, tx_ref } = event.queryStringParameters || {};
     if (!/^\d+$/.test(transaction_id || '')) return reply(400, { verified: false, error: 'Missing transaction_id.' });
 
-    const totalKobo = readOrderRef(tx_ref, secretKey);
-    if (totalKobo === null) return reply(400, { verified: false, error: 'Unknown order.' });
+    const order = readOrderRef(tx_ref, secretKey);
+    if (!order) return reply(400, { verified: false, error: 'Unknown order.' });
 
     try {
         const response = await fetch(
@@ -34,8 +35,10 @@ exports.handler = async function(event) {
             data.status === 'successful' &&
             data.currency === 'NGN' &&
             data.tx_ref === tx_ref &&
-            Math.round(Number(data.amount) * 100) >= totalKobo
+            Math.round(Number(data.amount) * 100) >= order.totalKobo
         );
+
+        if (verified) await emailOrder({ items: order.items, payment: data });
 
         return reply(200, { verified });
     } catch {

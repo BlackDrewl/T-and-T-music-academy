@@ -49,7 +49,8 @@ then open `http://localhost:8000/index.html`. (Opening the HTML files directly v
 
 ## Notes
 
-- Products/courses that don't have a real photo yet render as branded icon tiles instead of a broken image — swap in real photos by adding an `<img>` back into the relevant card templates in `js/main.js` / `classes.html`.
+- Products and courses with no photo show a branded icon tile. To add one, put it in `images/instruments` and set the item's `image` in `js/catalog.js` or `js/main.js`.
+- Paid orders are emailed through [Resend](https://resend.com) when `RESEND_API_KEY` and `ORDERS_EMAIL` (where they go) are set in Netlify. Without them, orders still show in Flutterwave.
 - Payments need `FLUTTERWAVE_SECRET_KEY` set in Netlify. It is only ever read by the functions in `netlify/functions`, never by the pages.
-- Change prices in `js/catalog.js` only; the pages and the payment functions both read them from there.
+- Change the shop's prices and the VAT rate in `js/catalog.js` only; the pages and the payment functions both read them from there.
 - Payment tests: `node --test` (Node 20 or newer, nothing to install).

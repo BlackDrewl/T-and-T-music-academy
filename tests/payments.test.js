@@ -8,11 +8,12 @@ const verify = require('../netlify/functions/verify-flutterwave-payment.js').han
 
 const KEY = 'made-up-key-for-tests';
 const realFetch = globalThis.fetch;
-let calls;
+let calls, emails, resend;
 
 function flutterwaveSays(data, { ok = true, status = 'success' } = {}) {
-    globalThis.fetch = async url => {
+    globalThis.fetch = async (url, options) => {
         calls.push(url);
+        if (url.startsWith('https://api.resend.com')) return resend(options);
         return { ok, json: async () => ({ status, data }) };
     };
 }
@@ -28,6 +29,10 @@ const paid = (tx_ref, extra) => ({ status: 'successful', currency: 'NGN', amount
 
 beforeEach(() => {
     calls = [];
+    emails = [];
+    resend = options => { emails.push(options); return { ok: true }; };
+    delete process.env.RESEND_API_KEY;
+    delete process.env.ORDERS_EMAIL;
     process.env.FLUTTERWAVE_SECRET_KEY = KEY;
     globalThis.fetch = async () => { throw new Error('unexpected call'); };
 });
@@ -50,7 +55,7 @@ test('create-order ignores any price the browser sends', async () => {
     const res = await order([{ id: 1, quantity: 1, price: 1 }]);
     assert.equal(res.status, 200);
     assert.equal(res.amount, 12900);
-    assert.equal(readOrderRef(res.tx_ref, KEY), 1290000);
+    assert.deepEqual(readOrderRef(res.tx_ref, KEY), { items: [{ id: 1, quantity: 1 }], totalKobo: 1290000 });
 });
 
 test('create-order refuses bad requests', async () => {
@@ -67,6 +72,34 @@ test('a full payment for a signed order is verified', async () => {
     flutterwaveSays(paid(tx_ref));
     assert.equal((await check({ transaction_id: '123', tx_ref })).verified, true);
     assert.deepEqual(calls, ['https://api.flutterwave.com/v3/transactions/123/verify']);
+});
+
+test('a paid order is emailed once per reference, with what was bought and who bought it', async () => {
+    Object.assign(process.env, { RESEND_API_KEY: 'made-up', ORDERS_EMAIL: 'orders@example.com' });
+    const { tx_ref } = await order([{ id: 1, quantity: 1 }, { id: 5, quantity: 2 }]);
+    flutterwaveSays(paid(tx_ref, { amount: 23650, customer: { name: 'Ada', email: 'ada@example.com', phone_number: '0800' } }));
+    assert.equal((await check({ transaction_id: '123', tx_ref })).verified, true);
+    assert.equal(emails.length, 1);
+    assert.equal(emails[0].headers['Idempotency-Key'], tx_ref);
+    const mail = JSON.parse(emails[0].body);
+    assert.equal(mail.to, 'orders@example.com');
+    assert.match(mail.subject, /23,650/);
+    for (const part of ['1 x Piano Fundamentals Book', '2 x Drum Rudiments PDF', 'Ada', 'ada@example.com', '0800', tx_ref]) {
+        assert.ok(mail.text.includes(part), part);
+    }
+});
+
+test('an unpaid order is never emailed, and a failed email never fails a payment', async () => {
+    Object.assign(process.env, { RESEND_API_KEY: 'made-up', ORDERS_EMAIL: 'orders@example.com' });
+    const { tx_ref } = await order([{ id: 1, quantity: 1 }]);
+    flutterwaveSays(paid(tx_ref, { amount: 100 }));
+    await check({ transaction_id: '123', tx_ref });
+    assert.equal(emails.length, 0);
+    for (const failing of [() => ({ ok: false, status: 500 }), () => { throw new Error('down'); }]) {
+        resend = failing;
+        flutterwaveSays(paid(tx_ref));
+        assert.equal((await check({ transaction_id: '123', tx_ref })).verified, true);
+    }
 });
 
 test('underpaying fails, whatever amount the browser claims was expected', async () => {
